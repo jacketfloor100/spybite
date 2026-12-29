@@ -24,17 +24,22 @@ html,body{padding:0;margin:0;overflow:hidden;background:#0a0b20;overscroll-behav
 #playfield{position:fixed;inset:0;overflow:hidden;isolation:isolate}
 #screen{display:block;position:absolute;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #actions{position:absolute;inset:0;pointer-events:none}
-#source-link{
+#project-links{
   position:absolute;top:72.2%;left:50%;transform:translate(-50%,calc(-100% - 12px));
-  display:flex;align-items:center;gap:.65em;padding:.7em .9em;min-height:34px;
-  border:1px solid #9186be;border-radius:4px;background:#141330f2;color:#fff8eb;
+  display:flex;justify-content:center;gap:7px;width:max-content;max-width:calc(100% - 16px);
+}
+#project-links a{
+  display:inline-flex;align-items:center;gap:.65em;padding:.7em .9em;min-height:36px;
+  border:1px solid var(--project-border,#9186be);border-radius:4px;background:#141330f2;color:var(--project-text,#fff8eb);
   font:700 clamp(10px,1.45vw,13px)/1.25 ui-monospace,Menlo,monospace;
   white-space:nowrap;text-decoration:none;touch-action:manipulation;
 }
 #source-link span{color:#bdb2e6;font-weight:500}
-#source-link:hover,#source-link:focus-visible{border-color:#63f4ff;color:#63f4ff}
-#source-link:focus-visible{outline:2px solid #63f4ff;outline-offset:3px}
-#source-link[hidden]{display:none}
+#support-link{--project-border:#c49264;--project-text:#ffdfae}
+#project-links a:hover,#project-links a:focus-visible{border-color:#63f4ff;color:#63f4ff}
+#project-links a:focus-visible{outline:2px solid #63f4ff;outline-offset:3px}
+#project-links[hidden]{display:none}
+@media(max-width:350px){#source-link span{display:none}}
 .club-field{position:absolute;display:block;z-index:2;color:#fffbe8;background:transparent;outline:none;border:none;border-radius:0;margin:0;padding:0;user-select:text;-webkit-user-select:text;touch-action:manipulation;font:700 18px ui-monospace,Menlo,monospace;caret-color:#54ffff;letter-spacing:.04em}
 .club-field::placeholder{color:#827bb2}
 button{position:absolute;display:block;background:transparent;outline:none;border:0;padding:0;margin:0;cursor:pointer;pointer-events:auto}
@@ -46,7 +51,10 @@ button{position:absolute;display:block;background:transparent;outline:none;borde
 <main id="playfield" aria-label="SpyBite arcade shooter">
   <canvas id="screen" aria-label="A rooftop at sunset. Aim and hold to shoot the approaching orange spies.">Please use a browser with HTML Canvas support.</canvas>
   <div id="actions"></div>
-  <a id="source-link" href="https://github.com/jacketfloor100/spybite" target="_blank" rel="noopener noreferrer" hidden>Source on GitHub <span>· MIT + No Claude</span></a>
+  <nav id="project-links" aria-label="SpyBite project links" hidden>
+    <a id="source-link" href="https://github.com/jacketfloor100/spybite" target="_blank" rel="noopener noreferrer">Source on GitHub <span>· MIT + No Claude</span></a>
+    <a id="support-link" href="https://ko-fi.com/spybite" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a>
+  </nav>
   <div role="status" id="status" aria-live="polite"></div>
   <!-- SHARE -->
 </main>

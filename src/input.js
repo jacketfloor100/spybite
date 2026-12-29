@@ -1,6 +1,6 @@
 const screenCanvas=document.getElementById('screen'),stage=document.getElementById('playfield'),layer=document.getElementById('actions');
 const statusLine=document.getElementById('status'),actions=new Map();
-const sourceLink=document.getElementById('source-link');
+const projectLinks=document.getElementById('project-links');
 const captions={help:'How to play',back:'Back',start:'Start campaign',levels:'Level select',boss:'Play Model 7',prev:'Previous page',next:'Next page',pause:'Pause',resume:'Resume',home:'Main menu',retry:'Retry',pulse:'EMP',reload:'Reload'};
 let lastStatus='',pointer=null,usingKeys=false,then=0,needsRedraw=true;
 tapMode=matchMedia('(pointer:coarse)').matches;
@@ -90,7 +90,7 @@ function labelFor(id){
   return id==='sound'?(muted?'Turn sound on':'Mute sound'):id==='fullscreen'?(expanded?'Exit fullscreen':'Fullscreen'):captions[id];
 }
 function syncControls(){
-  if(sourceLink)sourceLink.hidden=mode!=='title';
+  if(projectLinks)projectLinks.hidden=mode!=='title';
   tidyFields();
   for(const [id,b] of actions)if(!buttons[id]){b.remove();actions.delete(id);}
   for(const id in buttons){
@@ -176,7 +176,7 @@ stage.addEventListener('contextmenu',e=>e.preventDefault());
 window.addEventListener('keydown',e=>{
   if(shareBox?.open)return;
   if(e.target?.tagName==='INPUT')return;
-  if(e.key==='Enter'&&e.target===sourceLink)return;
+  if(e.code==='Enter'&&e.target?.tagName==='A')return;
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   usingKeys=true;
   if(e.code==='Tab')return;

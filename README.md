@@ -2,7 +2,7 @@
 
 Hold off a swarm of pixel Claudes in a rooftop arcade shooter for one to four players. Each model family attacks differently. Model 7 keeps upgrading while you try to survive. Taunting the swarm makes it rush the whole room at double speed.
 
-[Play in your browser](https://noclaude.pixerful.com/) · [Watch the 19-second gameplay clip](https://noclaude.pixerful.com/gameplay.mp4)
+[Play in your browser](https://noclaude.pixerful.com/) · [Watch the 19-second gameplay clip](https://noclaude.pixerful.com/gameplay.mp4) · [Support SpyBite on Ko-fi](https://ko-fi.com/spybite)
 
 SpyBite is an independent, fictional parody. The spying and dialogue are fictional. The optional taunt contains strong language.
 
