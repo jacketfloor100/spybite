@@ -8,6 +8,8 @@ SpyBite is an independent, fictional parody. The spying and dialogue are fiction
 
 ## Play
 
+Choose a nickname on your first visit. It is saved in your browser and used in multiplayer. Click your nickname on the title screen to change it.
+
 - Aim with the mouse or tap. Hold to keep firing.
 - Press **R** to reload. Ten kills charge your **Space** EMP.
 - Press **T** or tap **Taunt** to double enemy speed for five seconds.

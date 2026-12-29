@@ -7,6 +7,11 @@ function smallAction(id,x,y,w,label,tint=purple){
 }
 function demoHud(t){
   title(t);bestHud();topIcons();
+  if(coop.profile&&nicknameDialog?.showModal){
+    const label='@'+coop.profile;
+    const x=W<435?85:W<465?91:135;
+    smallAction('nickname',x,14,max(58,12+7*label.length),label,cyan);
+  }
   const mob=W/H<1.12;
   const tagY=titleTop()+round(min(H/360,W/(mob?365:575))*65);
   frame(C-78,tagY-3,156,15,3,'#161331ee');

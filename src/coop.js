@@ -3,7 +3,23 @@ const teamColors=['#5df9fe','#ff9ac9','#ffda44','#71ffb7'];
 const onlinePages=['multiplayer','room','league','results'];
 const coop={live:false,socket:null,host:'',id:'',code:'',url:'',qr:[],members:[],players:[],error:'',roomNote:'',
   lastAim:0,nextShot:0,tracks:[],rows:seedTable,from:'title',page:0,refresh:0,local:false,busy:false,
-  profile:load('nickname',''), fields:{},status:'',queued:0};
+  profile:savedNickname(), fields:{},status:'',queued:0};
+function normalizeNickname(value){
+  return value.trim().replace(/^@/,'').toLowerCase();
+}
+function nicknameIssue(name){
+  if(!/^[a-z0-9_]{2,12}$/.test(name))return 'Use 2-12 letters, digits or _.';
+  if(seedTable.some(row=>row.name===name))return 'Starter name. Pick another.';
+  return '';
+}
+function savedNickname(){
+  const name=normalizeNickname(load('nickname',''));
+  return nicknameIssue(name)?'':name;
+}
+function rememberNickname(name){
+  coop.profile=coop.name=name;
+  save('nickname',name);
+}
 function myColor(id){return teamColors[coop.members.find(p=>p.id===id)?.color??0]}
 function isHost(){return !!coop.id&&coop.id===coop.host}
 function playerName(){return coop.profile||'nova'+String(1000+floor(Math.random()*9000))}
@@ -32,8 +48,9 @@ function enterCoop(code=''){
 function connectRoom(join){
   if(coop.busy)return;
   if(!canHost()){location.href='http://127.0.0.1:58432/#multiplayer';return}
-  const name=coop.name.toLowerCase().trim().replace(/^@/,''),code=coop.joinCode.trim().toUpperCase();
-  if(!/^[a-z0-9_]{2,12}$/.test(name)){coop.error='USE 2-12 LETTERS / DIGITS / _';return}
+  const name=normalizeNickname(coop.name),code=coop.joinCode.trim().toUpperCase();
+  const issue=nicknameIssue(name);
+  if(issue){coop.error=issue;return}
   if(join&&!/^[A-Z0-9]{5}$/.test(code)){coop.error='ENTER THE FIVE CHARACTER CODE';return}
   resetConnection();coop.busy=true;coop.error='';
   const socket=coop.socket=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/play');
@@ -52,7 +69,7 @@ function connectRoom(join){
       coop.roomNote=msg.message;renderNow();return;
     }
     if(msg.type==='lobby'){
-      clearTimeout(coop.queued);coop.profile=name;save('nickname',name);
+      clearTimeout(coop.queued);rememberNickname(name);
       if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}
       Object.assign(coop,{host:msg.host,code:msg.code,members:msg.players,url:msg.url,qr:msg.qr,live:false,busy:false,roomNote:'',error:''});
       radio.stop();resetFire();mode='room';run=null;fx.play('click');renderNow();return;

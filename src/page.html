@@ -40,6 +40,39 @@ html,body{padding:0;margin:0;overflow:hidden;background:#0a0b20;overscroll-behav
 #project-links a:focus-visible{outline:2px solid #63f4ff;outline-offset:3px}
 #project-links[hidden]{display:none}
 @media(max-width:350px){#source-link span{display:none}}
+#nickname-dialog{
+  width:min(400px,calc(100% - 28px));max-height:calc(100% - 24px);margin:auto;
+  padding:clamp(16px,5vw,24px);overflow:auto;overscroll-behavior:contain;
+  border:2px solid #9589d0;border-radius:8px;box-shadow:0 0 0 4px #0a0922,0 14px 48px #000a;
+  background:#151332;color:#fffbe8;color-scheme:dark;font:14px/1.45 system-ui,sans-serif;
+}
+#nickname-dialog:not([open]){display:none}
+#nickname-dialog::backdrop{background:#07061abb}
+#nickname-dialog,#nickname-dialog *{touch-action:pan-y}
+#nickname-title{margin:0 0 .4em;font:700 clamp(20px,5vw,26px)/1.18 ui-monospace,Menlo,monospace;color:#ffdc45}
+#nickname-purpose{margin:0 0 14px;color:#dedafa}
+#nickname-form label{display:block;margin-bottom:5px;font-weight:700}
+#nickname-input{
+  width:100%;min-height:44px;padding:8px 10px;
+  border:1px solid #897eb8;border-radius:4px;outline:0;
+  background:#0a0b22;color:#fffbe8;caret-color:#63f4ff;
+  font:700 17px/1.2 ui-monospace,Menlo,monospace;
+  user-select:text;-webkit-user-select:text;touch-action:manipulation;
+}
+#nickname-input:focus{border-color:#63f4ff;outline:1px solid #63f4ff}
+#nickname-input[aria-invalid="true"]{border-color:#ff9ca7}
+#nickname-help,#nickname-error{margin:5px 0 0;color:#c9c1ea;font-size:12px}
+#nickname-error{color:#ffaab5}
+#nickname-error:empty{display:none}
+.nickname-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.nickname-actions button{
+  position:static;min-height:44px;flex:1 1 auto;padding:8px 12px;border:1px solid #897eb8;
+  border-radius:4px;color:#fffbe8;background:#242144;font:700 13px/1.2 ui-monospace,Menlo,monospace;
+  touch-action:manipulation;
+}
+.nickname-actions button[type="submit"]{border-color:#ffe78d;background:#ffda45;color:#20122e}
+.nickname-actions button:focus-visible{outline:2px solid #63f4ff;outline-offset:2px}
+.nickname-actions button:hover{border-color:#63f4ff}
 .club-field{position:absolute;display:block;z-index:2;color:#fffbe8;background:transparent;outline:none;border:none;border-radius:0;margin:0;padding:0;user-select:text;-webkit-user-select:text;touch-action:manipulation;font:700 18px ui-monospace,Menlo,monospace;caret-color:#54ffff;letter-spacing:.04em}
 .club-field::placeholder{color:#827bb2}
 button{position:absolute;display:block;background:transparent;outline:none;border:0;padding:0;margin:0;cursor:pointer;pointer-events:auto}
@@ -56,6 +89,22 @@ button{position:absolute;display:block;background:transparent;outline:none;borde
     <a id="support-link" href="https://ko-fi.com/spybite" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a>
   </nav>
   <div role="status" id="status" aria-live="polite"></div>
+  <dialog id="nickname-dialog" aria-labelledby="nickname-title" aria-describedby="nickname-purpose">
+    <h1 id="nickname-title">Choose a nickname</h1>
+    <p id="nickname-purpose">This name appears in multiplayer and on the league leaderboard.</p>
+    <form id="nickname-form">
+      <label for="nickname-input">Nickname</label>
+      <input id="nickname-input" type="text" maxlength="13" placeholder="rooftopfox"
+        autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"
+        aria-describedby="nickname-help nickname-error" autofocus>
+      <p id="nickname-help">Use 2–12 letters, numbers, or underscores.</p>
+      <p id="nickname-error" role="alert"></p>
+      <div class="nickname-actions">
+        <button id="nickname-secondary" type="button">Use a guest name</button>
+        <button id="nickname-submit" type="submit">Continue</button>
+      </div>
+    </form>
+  </dialog>
   <!-- SHARE -->
 </main>
 <!-- PROJECT LICENSE -->

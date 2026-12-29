@@ -1,9 +1,51 @@
 const screenCanvas=document.getElementById('screen'),stage=document.getElementById('playfield'),layer=document.getElementById('actions');
 const statusLine=document.getElementById('status'),actions=new Map();
 const projectLinks=document.getElementById('project-links');
+const nicknameDialog=document.getElementById('nickname-dialog');
+const nicknameInput=document.getElementById('nickname-input');
+const nicknameAlert=document.getElementById('nickname-error');
 const captions={help:'How to play',back:'Back',start:'Start campaign',levels:'Level select',boss:'Play Model 7',prev:'Previous page',next:'Next page',pause:'Pause',resume:'Resume',home:'Main menu',retry:'Retry',pulse:'EMP',reload:'Reload'};
 let lastStatus='',pointer=null,usingKeys=false,then=0,needsRedraw=true;
 tapMode=matchMedia('(pointer:coarse)').matches;
+function showNicknameIssue(message=''){
+  nicknameAlert.textContent=message;
+  nicknameInput.setAttribute('aria-invalid',String(Boolean(message)));
+}
+function openNickname(){
+  if(!nicknameDialog?.showModal||nicknameDialog.open)return;
+  const editing=Boolean(coop.profile);
+  nicknameInput.value=coop.profile;
+  showNicknameIssue();
+  document.getElementById('nickname-title').textContent=editing?'Change your nickname':'Choose a nickname';
+  document.getElementById('nickname-secondary').textContent=editing?'Cancel':'Use a guest name';
+  document.getElementById('nickname-submit').textContent=editing?'Save nickname':'Continue';
+  nicknameDialog.showModal();
+}
+function acceptNickname(name){
+  const firstVisit=!coop.profile;
+  rememberNickname(name);
+  nicknameDialog.close();
+  if(firstVisit)loadRoute();
+  renderNow();
+}
+if(nicknameDialog){
+  document.getElementById('nickname-form').addEventListener('submit',event=>{
+    event.preventDefault();
+    const name=normalizeNickname(nicknameInput.value),issue=nicknameIssue(name);
+    if(issue){showNicknameIssue(issue);nicknameInput.focus();return}
+    acceptNickname(name);
+  });
+  nicknameInput.addEventListener('input',()=>showNicknameIssue());
+  document.getElementById('nickname-secondary').addEventListener('click',()=>{
+    if(coop.profile)nicknameDialog.close();
+    else acceptNickname(playerName());
+  });
+  nicknameDialog.addEventListener('cancel',event=>{
+    if(coop.profile)return;
+    event.preventDefault();
+    acceptNickname(playerName());
+  });
+}
 function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;
   if(!w||!h)return;
@@ -26,6 +68,7 @@ function setSilent(value){
   muted=value;fx.mute(muted);radio.mute();save('silent',muted?1:0);
 }
 function activate(id){
+  if(id==='nickname'){openNickname();return}
   if(id==='shareScore'){shareRun();return}
   if(mode!=='paused'||id!=='sound')fx.unlock();
   hover='';held='';focusId='';
@@ -75,6 +118,7 @@ function activate(id){
   renderNow();
 }
 function labelFor(id){
+  if(id==='nickname')return 'Change nickname (@'+coop.profile+')';
   if(id==='shareScore')return 'Share score';
   if(id==='pause'&&coop.live)return 'Match menu';
   if(id==='launch'&&coop.members.length===1)return 'Start solo';
@@ -174,7 +218,7 @@ window.addEventListener('pointercancel',release);
 screenCanvas.addEventListener('lostpointercapture',release);
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 window.addEventListener('keydown',e=>{
-  if(shareBox?.open)return;
+  if(shareBox?.open||nicknameDialog?.open)return;
   if(e.target?.tagName==='INPUT')return;
   if(e.code==='Enter'&&e.target?.tagName==='A')return;
   if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -220,11 +264,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();t
 document.addEventListener('fullscreenchange',()=>{expanded=!!document.fullscreenElement;resize()});
 window.addEventListener('resize',resize);
 function loadRoute(){
-  if(mode!=='title'||typeof location==='undefined')return;
+  if(mode!=='title'||nicknameDialog?.open||typeof location==='undefined')return;
   const code=location.hash.match(/^#join=([a-z0-9]{5})$/i);
   if(code||location.hash==='#multiplayer')enterCoop(code?code[1].toUpperCase():'');
   else if(location.hash==='#league')leagueOpen();
   needsRedraw=true;
 }
 window.addEventListener('hashchange',loadRoute);
+if(!coop.profile)openNickname();
 loadRoute();resize();then=performance.now();requestAnimationFrame(frameTick);
