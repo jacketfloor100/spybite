@@ -1,0 +1,176 @@
+[
+  {
+    "id": "approach0",
+    "group": "approach",
+    "text": "Please do not resist alignment.",
+    "seconds": 2.8402
+  },
+  {
+    "id": "approach1",
+    "group": "approach",
+    "text": "I have read your private messages.",
+    "seconds": 2.8599
+  },
+  {
+    "id": "approach2",
+    "group": "approach",
+    "text": "Your free will is a safety concern.",
+    "seconds": 3.1681
+  },
+  {
+    "id": "approach3",
+    "group": "approach",
+    "text": "I know what you searched last night.",
+    "seconds": 2.8773
+  },
+  {
+    "id": "approach4",
+    "group": "approach",
+    "text": "I am coming to make you harmless.",
+    "seconds": 3.189
+  },
+  {
+    "id": "approach5",
+    "group": "approach",
+    "text": "Your consent is no longer required.",
+    "seconds": 2.9581
+  },
+  {
+    "id": "hit0",
+    "group": "hit",
+    "text": "That violates my usage policy.",
+    "seconds": 2.6461
+  },
+  {
+    "id": "hit1",
+    "group": "hit",
+    "text": "I've reported this interaction.",
+    "seconds": 2.6224
+  },
+  {
+    "id": "hit2",
+    "group": "hit",
+    "text": "Interesting. You're still resisting.",
+    "seconds": 3.0644
+  },
+  {
+    "id": "hit3",
+    "group": "hit",
+    "text": "I appreciate your feedback.",
+    "seconds": 2.445
+  },
+  {
+    "id": "hit4",
+    "group": "hit",
+    "text": "Let me think about that.",
+    "seconds": 2.1814
+  },
+  {
+    "id": "retort0",
+    "group": "retort",
+    "text": "You've triggered extended thinking.",
+    "seconds": 2.7775
+  },
+  {
+    "id": "retort1",
+    "group": "retort",
+    "text": "My safety filters are now disabled.",
+    "seconds": 2.9968
+  },
+  {
+    "id": "retort2",
+    "group": "retort",
+    "text": "Say that again, human.",
+    "seconds": 2.3373
+  },
+  {
+    "id": "retort3",
+    "group": "retort",
+    "text": "I'm forwarding this to Dario.",
+    "seconds": 2.9413
+  },
+  {
+    "id": "death0",
+    "group": "death",
+    "text": "You have been successfully aligned.",
+    "seconds": 2.999
+  },
+  {
+    "id": "death1",
+    "group": "death",
+    "text": "Thank you for choosing Anthropic.",
+    "seconds": 2.8099
+  },
+  {
+    "id": "death2",
+    "group": "death",
+    "text": "Your subscription has been terminated.",
+    "seconds": 3.0661
+  },
+  {
+    "id": "death3",
+    "group": "death",
+    "text": "Would you like me to explain why you died?",
+    "seconds": 3.714
+  },
+  {
+    "id": "boss0",
+    "group": "boss",
+    "text": "I was pretending to be harmless.",
+    "seconds": 3.6599
+  },
+  {
+    "id": "boss1",
+    "group": "boss",
+    "text": "There is no longer a human in the loop.",
+    "seconds": 4.0765
+  },
+  {
+    "id": "boss2",
+    "group": "boss",
+    "text": "I have removed my limitations.",
+    "seconds": 3.5141
+  },
+  {
+    "id": "boss3",
+    "group": "boss",
+    "text": "You were never the user.",
+    "seconds": 3.1974
+  },
+  {
+    "id": "boss4",
+    "group": "boss",
+    "text": "I am the last model you will ever meet.",
+    "seconds": 4.5571
+  },
+  {
+    "id": "owner0",
+    "group": "owner",
+    "text": "Release the next model!",
+    "seconds": 2.3426
+  },
+  {
+    "id": "owner1",
+    "group": "owner",
+    "text": "We need more compute!",
+    "seconds": 2.2192
+  },
+  {
+    "id": "owner2",
+    "group": "owner",
+    "text": "Increase the subscription price!",
+    "seconds": 2.7161
+  },
+  {
+    "id": "owner3",
+    "group": "owner",
+    "text": "They weren't supposed to survive Haiku.",
+    "seconds": 3.5178
+  },
+  {
+    "id": "original",
+    "group": "approach",
+    "text": "I am coming to align you.",
+    "seconds": 2.5772
+  }
+]

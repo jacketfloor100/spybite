@@ -1,0 +1,29 @@
+{
+  "name": "spybite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser arcade shooter for one to four players.",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://noclaude.pixerful.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jacketfloor100/spybite.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node src/build.cjs",
+    "prestart": "npm run build",
+    "start": "node src/online/server.cjs",
+    "package": "node src/online/package.cjs",
+    "test": "node src/online/test-arena.cjs && node src/online/test-adjust.cjs && node src/online/test-rage-arena.cjs && node src/online/test-rage-long.cjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

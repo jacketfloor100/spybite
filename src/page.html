@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b21">
+<meta name="referrer" content="no-referrer">
+<title>SpyBite — Claude Evolution</title>
+<meta name="description" content="Survive a swarm of pixel Claudes solo or with up to three friends. Free browser shooter and independent parody. All spying and dialogue are fictional.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SpyBite — How long can you survive Model 7?">
+<meta property="og:description" content="A free arcade parody for 1–4 players. Taunt the pixel Claudes and they attack twice as fast.">
+<meta property="og:url" content="https://noclaude.pixerful.com/">
+<meta property="og:image" content="https://noclaude.pixerful.com/score.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SpyBite. A swarm of orange pixel creatures rushes you on a rooftop at sunset.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://noclaude.pixerful.com/score.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ff7940' d='M2 3h12v4h2v2h-2v2h-1v2h-1v-2h-1v2h-1v-2H6v2H5v-2H4v2H3v-2H2V9H0V7h2z'/%3E%3Cpath fill='%23110d21' d='M4 5h1v2H4zM11 5h1v2h-1z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{padding:0;margin:0;overflow:hidden;background:#0a0b20;overscroll-behavior:none;height:100%;width:100%}
+#playfield{position:fixed;inset:0;overflow:hidden;isolation:isolate}
+#screen{display:block;position:absolute;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#actions{position:absolute;inset:0;pointer-events:none}
+#source-link{
+  position:absolute;top:72.2%;left:50%;transform:translate(-50%,calc(-100% - 12px));
+  display:flex;align-items:center;gap:.65em;padding:.7em .9em;min-height:34px;
+  border:1px solid #9186be;border-radius:4px;background:#141330f2;color:#fff8eb;
+  font:700 clamp(10px,1.45vw,13px)/1.25 ui-monospace,Menlo,monospace;
+  white-space:nowrap;text-decoration:none;touch-action:manipulation;
+}
+#source-link span{color:#bdb2e6;font-weight:500}
+#source-link:hover,#source-link:focus-visible{border-color:#63f4ff;color:#63f4ff}
+#source-link:focus-visible{outline:2px solid #63f4ff;outline-offset:3px}
+#source-link[hidden]{display:none}
+.club-field{position:absolute;display:block;z-index:2;color:#fffbe8;background:transparent;outline:none;border:none;border-radius:0;margin:0;padding:0;user-select:text;-webkit-user-select:text;touch-action:manipulation;font:700 18px ui-monospace,Menlo,monospace;caret-color:#54ffff;letter-spacing:.04em}
+.club-field::placeholder{color:#827bb2}
+button{position:absolute;display:block;background:transparent;outline:none;border:0;padding:0;margin:0;cursor:pointer;pointer-events:auto}
+#status{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+/* SHARE STYLES */
+</style>
+</head>
+<body>
+<main id="playfield" aria-label="SpyBite arcade shooter">
+  <canvas id="screen" aria-label="A rooftop at sunset. Aim and hold to shoot the approaching orange spies.">Please use a browser with HTML Canvas support.</canvas>
+  <div id="actions"></div>
+  <a id="source-link" href="https://github.com/jacketfloor100/spybite" target="_blank" rel="noopener noreferrer" hidden>Source on GitHub <span>· MIT + No Claude</span></a>
+  <div role="status" id="status" aria-live="polite"></div>
+  <!-- SHARE -->
+</main>
+<!-- PROJECT LICENSE -->
+<script>
+'use strict';
+(()=>{
+/* GAME */
+})();
+</script>
+</body>
+</html>

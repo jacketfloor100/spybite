@@ -1,0 +1,9 @@
+node_modules/
+outputs/
+src/online/package/
+scores.json
+scores.json.*
+.DS_Store
+.env
+.env.*
+npm-debug.log*

@@ -1,0 +1,88 @@
+#sharebox{
+  --pale:#fffbe9;--aqua:#60f3fd;--edge:#534e82;
+  color-scheme:dark;
+  color:var(--pale);background:#110f2c;
+  width:min(854px,calc(100% - 24px));max-width:none;
+  max-height:calc(100% - 20px);margin:auto;
+  padding:0 22px 4px;border:2px solid #9589d0;border-radius:8px;
+  box-shadow:0 0 0 4px #06051e,0 8px 0 3px #090820,0 19px 68px #0009;
+  font:15px/1.34 system-ui,-apple-system,sans-serif;
+  touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;overflow:auto;
+}
+#sharebox::backdrop{background:#03031bc9;backdrop-filter:blur(4px)}
+#sharebox [hidden]{display:none!important}
+#sharebox *{touch-action:pan-y}
+#sharebox .visually{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#sharebox .share-head,#sharebox .formats,#sharebox .line-label,#sharebox .save-row{display:flex;align-items:center;gap:8px}
+#sharebox .share-head{height:64px;border-bottom:1px solid #484377;justify-content:space-between}
+#sharebox h2{margin:0;line-height:0}
+#sharebox h2 canvas{width:176px;height:16px;image-rendering:pixelated}
+#sharebox .share-head:after{content:"";flex:1;height:7px;background:repeating-linear-gradient(-60deg,#60599b 0 4px,transparent 4px 8px);opacity:.52;margin:0 12px}
+#sharebox .dismiss{width:34px;height:34px;min-height:0;padding:5px;order:1}
+#sharebox button,#sharebox a{
+  all:unset;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  cursor:pointer;box-sizing:border-box;min-height:38px;padding:5px 9px;touch-action:manipulation;
+  border:1px solid var(--edge);border-radius:5px;background:#232046;
+  font-weight:650;font-size:14px;text-decoration:none;color:var(--pale);
+  box-shadow:0 2px #080722;-webkit-tap-highlight-color:transparent;
+}
+#sharebox svg{width:17px;height:17px;flex:none}
+#sharebox :not(.platforms)>:is(button,a)>svg{fill:none;stroke:currentColor;stroke-width:2}
+#sharebox .share-grid{display:grid;grid-template-columns:1.21fr 1fr;gap:22px;padding-top:15px}
+#sharebox .formats{height:32px;gap:6px}
+#sharebox .formats button{min-height:30px;padding:4px 11px;font-size:13px;background:#12122d;color:#c3bde7}
+#sharebox [data-layout] i{border:1.6px solid currentColor;width:16px;height:10px;border-radius:2px}
+#sharebox [data-layout=story] i{width:9px;height:15px}
+#sharebox [aria-pressed=true]{background:#103553!important;color:var(--aqua)!important;border-color:var(--aqua)}
+#sharebox .resolution{margin-left:auto;font:12px monospace;color:#bab8df}
+#sharebox .print-preview{background-color:#07071b;background-image:radial-gradient(#292644 1px,transparent 1px);background-size:9px 9px;position:relative;border:1px solid #373461;border-radius:5px;margin:12px 0;aspect-ratio:1200/630;overflow:hidden}
+#sharebox .print-preview img{position:absolute;width:100%;height:100%;object-fit:contain;image-rendering:auto;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+#sharebox .save-row>*{flex:1;min-height:41px;font-weight:750}
+#sharebox .save-file{background:#ffcf45;border-color:#ffec84;color:#14112b;box-shadow:0 3px #d87326;cursor:pointer}
+#sharebox .copy-image,#sharebox .native{background:#143250;border-color:#4187a4;color:var(--aqua)}
+#sharebox .native{margin-top:10px;width:100%}
+#sharebox .native span{color:inherit}
+#sharebox .line-label{font:700 12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.3px;color:#b9b6e6;justify-content:space-between;min-height:29px}
+#sharebox .line-label button{font:600 13px system-ui;letter-spacing:0;text-transform:none;padding:4px;background:none;min-height:28px;color:var(--aqua);border:0;box-shadow:none}
+#sharebox .line-label svg{width:14px;height:14px}
+#sharebox textarea{display:block;resize:none;overflow:auto;width:100%;margin:8px 0 10px;padding:10px 12px;height:112px;line-height:1.4;font-family:inherit;font-size:14px;border:1px solid #4d497c;background:#090922;color:#f4f1ff;border-radius:4px;user-select:text;-webkit-user-select:text;touch-action:auto}
+#sharebox .platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:4px}
+#sharebox .platforms>*{padding:6px 3px;gap:6px;font-size:13px}
+#sharebox .platforms svg{width:18px;height:18px}
+#sharebox p{color:#bfbcdb;font-size:13px;line-height:1.42;margin:11px 0 0}
+#sharebox .ig-panel p{color:#e5e5ff;margin:5px 0 12px;font-size:14px}
+#sharebox .ig-open{width:100%;color:#ffb0d4;background:#391d43;border-color:#b15e94}
+#sharebox .feedback{min-height:29px;padding:9px 0 4px;font-size:13px;color:#75f4c2;text-align:center}
+#sharebox :is(button,a):hover{filter:brightness(1.18);border-color:var(--aqua)}
+#sharebox :is(button,a):active{transform:translateY(2px)}
+#sharebox :is(button,a,textarea):focus-visible{outline:2px solid #ffdf4d;outline-offset:3px}
+#sharebox :disabled{opacity:.6;cursor:wait}
+@media(max-width:759px){
+  #sharebox{padding:0 14px 3px;width:min(465px,calc(100% - 18px))}
+  #sharebox .share-head{height:50px}
+  #sharebox .share-grid{grid-template-columns:1fr;gap:11px;padding-top:11px}
+  #sharebox .print-preview{margin:8px 0}
+  #sharebox .save-row>*{min-height:37px;font-size:13px}
+  #sharebox textarea{font-size:16px;height:109px;margin:3px 0 5px;padding:8px}
+  #sharebox .feedback{min-height:24px}
+  #sharebox .platforms>*{min-height:39px;font-size:12px;gap:4px}
+  #sharebox .platforms svg{width:16px;height:16px}
+  #sharebox .share-head{position:sticky;top:0;background:#110f2c;z-index:1}
+}
+@media(max-width:382px){
+  #sharebox{padding:0 10px}
+  #sharebox .resolution{font-size:10px}
+  #sharebox .formats button{padding:4px 7px}
+  #sharebox .platforms{gap:5px}
+  #sharebox .platforms>*{font-size:11px}
+  #sharebox textarea{height:128px}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:610px){
+  #sharebox{width:min(824px,calc(100% - 18px));padding:0 14px}
+  #sharebox .share-grid{grid-template-columns:1fr 1fr;gap:14px;padding-top:10px}
+  #sharebox .share-head{height:43px}
+  #sharebox .print-preview{max-height:calc(100dvh - 184px);margin:8px auto}
+  #sharebox .platforms>*{min-height:33px;font-size:11px;gap:4px}
+  #sharebox textarea{font-size:14px;height:84px;padding:6px;margin:3px 0}
+  #sharebox p{font-size:12px;margin-top:6px}
+}
